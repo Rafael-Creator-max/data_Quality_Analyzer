@@ -1,4 +1,4 @@
-from services.scripts.database.create_tables import create_tables
+from data_acess.create_tables import create_tables
 
 def main():
     create_tables()
