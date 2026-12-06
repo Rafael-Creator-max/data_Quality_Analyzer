@@ -1,10 +1,10 @@
 CREATE TABLE if NOT EXISTS datasets(
     id INTEGER PRIMARY KEY,
     filename TEXT not NULL,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     row_count INTEGER 
 
-)
+);
 
 
 CREATE TABLE IF NOT EXISTS measurements(
@@ -14,5 +14,5 @@ CREATE TABLE IF NOT EXISTS measurements(
     country_code TEXT,
     load_mw REAL,
 
-    FOREING KEY (dataset_id) REFERENCES datasets(id)
+    FOREIGN KEY (dataset_id) REFERENCES datasets(id)
 )

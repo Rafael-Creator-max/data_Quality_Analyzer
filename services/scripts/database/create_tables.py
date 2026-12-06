@@ -2,7 +2,7 @@ from pathlib import Path
 from .connection import get_connection
 
 def create_tables():
-    connection = get_connection
+    connection = get_connection()
 
     try:
         schema_path=Path(__file__).resolve().parent / "schema.sql"
