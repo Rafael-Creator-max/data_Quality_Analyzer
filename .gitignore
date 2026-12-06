@@ -6,3 +6,4 @@ reports/*.csv
 data/*.db
 data/raw
 !data/sample.db
+*db
