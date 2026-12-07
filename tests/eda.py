@@ -1,17 +1,22 @@
-#exploratory data analysis of the first test data set 
+#exploratory data analysis of the firsts test data sets 
 
-import pandas as pd
+import csv
+from pathlib import Path
 
-data_location = r"C:\Users\perez\OneDrive\Documents\Professional\EuropeDataSystem\DataQualityAnalyzer\data\monthly_hourly_load_values_2025.csv"
-df = pd.read_csv(data_location, sep="\t")
+project_root=Path(__file__).resolve().parents[1]
+data_path=project_root / "data" / "raw"
 
-with open(data_location ,"r", encoding='utf-8') as file:
-    print(repr(file.readline()))
+for csv_file in data_path.glob("*.csv"):
+    print("Filename: ", csv_file.name)
 
-print(df.head(10))
+    with open(csv_file,"r",encoding="utf-8-sig",newline="") as file:
 
-print(df.shape)
+        reader=csv.reader(file,delimiter="\t")
 
-print(df.columns)
+        print("\nColumns: ")
+        print(next(reader))
 
-print(list(df.columns))
+        print("\nFirst 5 records")
+
+        for i in range(5):
+            print(next(reader,None))
