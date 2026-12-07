@@ -27,3 +27,29 @@ with open(csv_path, "r", encoding="utf-8-sig",
             measurement.country_code,
             measurement.load_mw
         )
+        
+row = {
+    "DateUTC": "",
+    "CountryCode": "BE",
+    "Value": "-50"
+}
+
+measurement = create_measurement(row, 1)
+
+assert measurement.timestamp is None
+assert measurement.country_code == "BE"
+assert measurement.load_mw == -50.0
+
+
+row = {
+    "DateUTC": "20-08-2025 21:00",
+    "CountryCode": "",
+    "Value": ""
+}
+
+measurement = create_measurement(row, 1)
+
+assert measurement.country_code is None
+assert measurement.load_mw is None
+
+print("Data quality checks passed.")
