@@ -126,3 +126,22 @@ def update_measurement_load(connection, measurement_id, new_load):
 
 
     return cursor.rowcount
+
+def get_quality_counts(connection, dataset_id):
+
+    cursor = connection.cursor()
+
+    query = """
+        SELECT
+            COUNT(*),
+            COUNT(*) - COUNT(timestamp),
+            COUNT(*) - COUNT(country_code),
+            COUNT(*) - COUNT(load_mw),
+            COUNT(CASE WHEN load_mw < 0 THEN 1 END)
+        FROM measurements
+        WHERE dataset_id = ?
+    """
+
+    cursor.execute(query, (dataset_id,))
+
+    return cursor.fetchone()
