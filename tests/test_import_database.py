@@ -5,7 +5,7 @@ from data_access.database_operations import get_dataset
 
 project_root = Path(__file__).resolve().parents[1]
 schema_path = project_root / "data_access" / "schema.sql"
-csv_path = project_root / "data" / "raw" / "monthly_hourly_load_values_2025.csv"
+csv_path = project_root / "data" / "sample" / "sample_measurements.csv"
 
 connection = sqlite3.connect(":memory:")
 
@@ -35,7 +35,7 @@ try:
 
     print("Imported rows:", count)
 
-    assert count > 0
+    assert count == 20
     assert count == dataset.row_count
 
     print("All checks passed.")

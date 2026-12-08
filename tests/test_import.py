@@ -7,8 +7,8 @@ project_root = Path(__file__).resolve().parents[1]
 csv_path = (
     project_root
     / "data"
-    / "raw"
-    / "monthly_hourly_load_values_2025.csv"
+    / "sample"
+    / "sample_measurements.csv"
 )
 
 with open(csv_path, "r", encoding="utf-8-sig",

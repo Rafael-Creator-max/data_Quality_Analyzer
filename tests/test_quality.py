@@ -10,7 +10,7 @@ project_root = Path(__file__).resolve().parents[1]
 
 schema_path = project_root / "data_access" / "schema.sql"
 
-csv_path = project_root / "data" / "raw" / "monthly_hourly_load_values_2025.csv"
+csv_path = project_root / "data" / "sample" / "sample_measurements.csv"
 
 connection = sqlite3.connect(":memory:")
 
@@ -24,7 +24,11 @@ try:
     for name, value in quality.items():
         print(name, ":", value)
 
-    assert quality["total_rows"] == 316883
+    assert quality["total_rows"] == 20
+    assert quality["missing_timestamps"] == 1
+    assert quality["missing_countries"] == 1
+    assert quality["missing_loads"] == 1
+    assert quality["negative_loads"] == 1
 
 
     # Export quality report
