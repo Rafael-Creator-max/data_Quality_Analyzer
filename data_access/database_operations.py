@@ -74,6 +74,40 @@ def get_dataset(connection,dataset_id):
         print(f"Error: {error}")
         raise
 
+def get_datasets(connection):
+    cursor = connection.cursor()
+
+    query = """
+        SELECT id, filename, created_at, row_count
+        FROM datasets
+        ORDER BY id
+
+    """
+
+    try:
+
+
+        cursor.execute(query)
+
+        datasets = []
+
+        for row in cursor.fetchall():
+
+            dataset = Dataset(
+                row[0],
+                row[1],
+                row[2],
+                row[3]
+            )
+
+            datasets.append(dataset)
+
+        return datasets
+    
+    except sqlite3.Error as error:
+            print(f"Error: {error}")
+            raise
+
 
 def get_measurement(connection,measurement_id):
     cursor=connection.cursor()
@@ -145,3 +179,38 @@ def get_quality_counts(connection, dataset_id):
     cursor.execute(query, (dataset_id,))
 
     return cursor.fetchone()
+
+def get_problematic_measurements(connection, dataset_id):
+    cursor = connection.cursor()
+
+    query = """
+        SELECT id, dataset_id, timestamp, country_code, load_mw
+        FROM measurements
+        WHERE dataset_id = ?
+        AND (
+            timestamp IS NULL
+            OR country_code IS NULL
+            OR load_mw IS NULL
+            OR load_mw < 0
+        )
+        ORDER BY id
+        LIMIT 100
+    """
+
+    cursor.execute(query, (dataset_id,))
+
+    measurements = []
+
+    for row in cursor.fetchall():
+
+        measurement = Measurement(
+            row[0],
+            row[1],
+            row[2],
+            row[3],
+            row[4]
+        )
+
+        measurements.append(measurement)
+
+    return measurements
