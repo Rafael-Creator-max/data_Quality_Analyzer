@@ -23,6 +23,7 @@ try:
         print(name, ":", value)
 
     assert quality["total_rows"] == 316883
+    print("All checks passed.")
 
 finally:
     connection.close()
