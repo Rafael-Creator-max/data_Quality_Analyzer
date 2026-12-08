@@ -1,8 +1,10 @@
+import csv
 import sqlite3
 from pathlib import Path
 
 from services.import_services import import_dataset
 from services.quality_service import analyze_dataset
+from services.report_service import export_quality_report
 
 project_root = Path(__file__).resolve().parents[1]
 
@@ -23,6 +25,36 @@ try:
         print(name, ":", value)
 
     assert quality["total_rows"] == 316883
+
+
+    # Export quality report
+    report_directory = project_root / "reports"
+
+    report_path = export_quality_report(
+        connection,
+        dataset_id,
+        report_directory
+    )
+
+    assert report_path.exists()
+
+    print("Report generated:", report_path.name)
+
+    # Verify report contents
+    with open(report_path, "r", encoding="utf-8") as file:
+
+        reader = csv.DictReader(file)
+        report = {}
+
+        for row in reader:
+            report[row["metric"]] = int(row["value"])
+
+    assert report == quality
+
+    print("Report contents verified")
+
+    print("------------------------------------------ \n")
+
     print("All checks passed.")
 
 finally:
