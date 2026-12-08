@@ -1,33 +1,34 @@
 # DATA_QUALITY_ANALYZER V1
 
 ## Description:
+
 DataQualityAnalyzer is a Python command-line application developed to analyze the quality of European electricity consumption datasets.
 
 The application imports electricity consumption data from ENTSO-E CSV files into a local SQLite database. Users can inspect datasets, identify problematic measurements, correct consumption values and export data quality reports.
 
 ## Features
-* Import ENTSO-E electricity consumption datasets.
 
-* Store datasets and measurements in a SQLite database.
+- Import ENTSO-E electricity consumption datasets.
 
-* View imported datasets.
+- Store datasets and measurements in a SQLite database.
 
-* Analyze missing timestamps, country codes and consumption values.
+- View imported datasets.
 
-* Detect negative consumption values.
+- Analyze missing timestamps, country codes and consumption values.
 
-* Inspect problematic measurements.
+- Detect negative consumption values.
 
-* Modify electricity consumption values.
+- Inspect problematic measurements.
 
-* Export data quality reports to CSV.
+- Modify electricity consumption values.
+
+- Export data quality reports to CSV.
 
 ## Requirements
 
-* Python >= 3.12
-* Git
-* Python packages listed in requirements.txt
-
+- Python >= 3.12
+- Git
+- Python packages listed in requirements.txt
 
 ## Installation
 
@@ -35,7 +36,7 @@ The application imports electricity consumption data from ENTSO-E CSV files into
 
 ```bash
 git clone https://github.com/Rafael-Creator-max/data_Quality_Analyzer.git
-cd DataQualityAnalyzer
+cd data_Quality_Analyzer
 ```
 
 ### 2. Create a virtual environment
@@ -100,7 +101,7 @@ The configuration file has the following structure:
 
 ```json
 {
-    "database_path": "database/energy.db"
+  "database_path": "database/energy.db"
 }
 ```
 
@@ -145,11 +146,11 @@ The expected file format is tab-separated and uses UTF-8-SIG encoding.
 
 The following columns are required:
 
-| Column | Description |
-|--------|-------------|
-| DateUTC | Measurement timestamp |
-| CountryCode | Country code |
-| Value | Electricity consumption in MW |
+| Column      | Description                   |
+| ----------- | ----------------------------- |
+| DateUTC     | Measurement timestamp         |
+| CountryCode | Country code                  |
+| Value       | Electricity consumption in MW |
 
 Missing and negative values are preserved during import so that they can be detected during the quality analysis.
 
@@ -276,7 +277,6 @@ Use option 4 to find the measurement IDs, then option 5 to correct the missing o
 
 The original ENTSO-E datasets are not included in the repository.
 A populated SQLite database is provided separately through Toledo.
-
 
 ## Author
 
