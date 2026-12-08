@@ -10,6 +10,7 @@ def get_connection():
     with open(config_path,"r") as jfile:
         config=json.load(jfile)
         database_path = BASE_PATH / config["database_path"]
+        database_path.parent.mkdir(parents=True, exist_ok=True)
 
     try:
         connection=sqlite3.connect(database_path)
